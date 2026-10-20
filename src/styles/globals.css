@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { font-family: 'Inter', system-ui, sans-serif; }
+h1,h2,h3 { font-family: 'Plus Jakarta Sans', Inter, sans-serif; }
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  overflow-x: hidden;
+}
+.glass {
+  background: var(--color-surface-glass);
+  backdrop-filter: blur(var(--blur-glass));
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  border: 1px solid var(--color-border-glass);
+}
+.glass-strong {
+  background: var(--color-surface-glass-strong);
+  backdrop-filter: blur(var(--blur-glass));
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  border: 1px solid var(--color-border);
+}
+.scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+
+/* ---------------------------------------------------------------------------
+   Dark theme overrides
+   The design system is light-first; these rules map the light utility surface
+   palette onto the dark tokens without duplicating every component class.
+   --------------------------------------------------------------------------- */
+.dark [class*="bg-white"] { background-color: rgba(30, 41, 59, 0.85) !important; }
+.dark [class*="from-white"], .dark [class*="to-white"],
+.dark [class*="from-indigo-50"], .dark [class*="to-indigo-50"],
+.dark [class*="from-indigo-100"] { background-image: none !important; }
+.dark [class*="text-slate-9"], .dark [class*="text-slate-8"] { color: #e2e8f0 !important; }
+.dark [class*="text-slate-7"], .dark [class*="text-slate-6"] { color: #a8b6cb !important; }
+.dark [class*="text-slate-5"], .dark [class*="text-slate-4"], .dark [class*="text-slate-3"] { color: #7c8ca6 !important; }
+.dark [class*="border-white"] { border-color: rgba(51, 65, 85, 0.9) !important; }
+.dark [class*="divide-slate"] > * { border-color: rgba(51, 65, 85, 0.7) !important; }
+.dark [class*="border-slate-2"] { border-color: rgba(71, 85, 105, 0.8) !important; }
+.dark [class*="bg-slate-100"] { background-color: rgba(51, 65, 85, 0.7) !important; }
+.dark [class*="bg-slate-200"] { background-color: rgba(71, 85, 105, 0.8) !important; }
+.dark .glass, .dark .glass-strong { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }
+.dark table thead tr { color: #94a3b8; }
+.dark select, .dark input { color: #e2e8f0; }
